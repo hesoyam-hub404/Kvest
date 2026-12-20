@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дело Доктора Шлакоблока</title>
+<meta name="claude:search" content="Короткий интерактивный мультяшный квест-история на несколько минут про поимку комичного злодея в плаще. Две кошки, агент и лентяй, ведут игрока по сценам: расследование на кухне, поездка на старом фургоне, помощь щенку, фотоохота, сбор порванной карты, ремонт загородного дома и прятки. Тёплая жёлто-оранжевая палитра, простые загадки и кнопки, подходит для открытия по QR-коду с телефона.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sun:#ffd23f;--or:#ff8a1f;--ink:#3a2410;--cream:#fff6dc;--sea:#2f8fc7;--g:#8b8f96}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 10px}
+h1{font-size:clamp(34px,9vw,52px)}h2{font-size:clamp(26px,7vw,36px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;gap:6px;justify-content:center;padding:14px 16px 0}
+.top i{flex:1;max-width:28px;height:6px;border-radius:3px;background:rgba(58,36,16,.18);transition:background .3s}
+.top i.on{background:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+.scene{display:none;animation:in .45s ease}
+.scene.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.art{display:block;width:100%;height:auto;border-radius:22px;border:3px solid var(--ink);background:var(--cream)}
+.say{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin:14px 0}
+.say b{display:block;font-size:13px;color:var(--or);font-weight:700;margin-bottom:2px}
+.say.bars b{color:#6b6f76}
+.btn{display:block;width:100%;min-height:54px;border:3px solid var(--ink);border-radius:16px;background:var(--or);font-weight:800;font-size:19px;padding:10px 14px;box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s;margin-top:12px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{min-height:50px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-weight:500;padding:10px 14px;text-align:left}
+.opt.bad{background:#ffd9c7;animation:shake .35s}
+.opt.ok{background:#c9f0b8}
+.opt.sel{background:var(--cream);box-shadow:inset 0 0 0 3px var(--or)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{font-size:14px;opacity:.75;margin:6px 0 0}
+.hide{display:none!important}
+.count{font-weight:800;color:var(--or)}
+</style>
+<nav class="top" id="dots" aria-label="Прогресс"></nav>
+<style>
+#code{display:none;justify-content:center;align-items:center;gap:6px;margin:10px auto 0;font-weight:700;font-size:14px}
+#code.on{display:flex}
+#code i{font-style:normal;width:30px;height:36px;border:3px solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:800}
+#code i.got{background:var(--or);animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.big{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.big span{width:64px;height:78px;border:4px solid var(--ink);border-radius:14px;background:var(--or);display:grid;place-items:center;font-size:44px;font-weight:800;box-shadow:0 5px 0 var(--ink)}
+</style>
+<div id="code" aria-live="polite">Код тайника: <i>?</i><i>?</i><i>?</i></div>
+<main>
+
+<!-- 0 INTRO -->
+<section class="scene" data-s="0">
+  <svg class="art" viewBox="0 0 360 300" role="img" aria-label="Злодей в плаще на экране телевизора, рядом Настя в панаме и Марта в тёмных очках">
+    <rect width="360" height="300" fill="#ffe58a"/>
+    <circle cx="300" cy="60" r="34" fill="#ffb238"/>
+    <g id="introRays" stroke="#ffb238" stroke-width="5" stroke-linecap="round"><path d="M300 10v-8M300 118v8M250 60h-8M350 60h8M265 25l-6-6M335 95l6 6M335 25l6-6M265 95l-6 6"/></g>
+    <rect x="0" y="240" width="360" height="60" fill="#f2a65a"/>
+    <defs><clipPath id="tvc"><rect x="26" y="34" width="168" height="118" rx="8"/></clipPath></defs>
+    <rect x="18" y="26" width="184" height="134" rx="14" fill="#3a2410"/>
+    <rect x="26" y="34" width="168" height="118" rx="8" fill="#3b2a66"/>
+    <g clip-path="url(#tvc)"><g data-cat="nikita" data-x="60" data-y="44" data-s=".95"></g></g>
+    <path d="M80 160l-14 18M140 160l14 18" stroke="#3a2410" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="40" cy="46" r="5" fill="#e5421f"/><text x="50" y="50" font-size="10" font-weight="800" fill="#fff" font-family="Rubik">REC</text>
+    <g data-cat="marta" data-x="4" data-y="186" data-s=".52" data-glasses="1"></g>
+    <g data-cat="nastya" data-x="220" data-y="60" data-s="1.04"></g>
+  </svg>
+  <h1 style="margin-top:18px">Дело Доктора Шлакоблока</h1>
+  <div class="say bars"><b>Доктор Шлакоблок · видеообращение</b>Ха-ха-ха! Я, Доктор Шлакоблок, похитил все Kinder Pingui в городе! Вам меня никогда не найти! Даже не пытайтесь. Особенно ты, Фисташка.</div>
+  <div class="say"><b>Агент Марта</b>Настя, это вызов. Отряд Кончелыжек, на выход. Барсик уже в отряде. Ну, он спит на секретных документах, но числится.</div>
+  <button class="btn" data-next>Кончелыжки вперёд!</button>
+</section>
+
+<!-- 1 CRIME SCENE -->
+<section class="scene" data-s="1">
+  <h2>Место преступления</h2>
+  <p style="margin:0 0 10px">Найди на кухне три улики. Нажимай на подозрительное. Найдено: <span class="count" id="clueN">0 / 3</span></p>
+  <svg class="art" id="kitchen" viewBox="0 0 360 280" role="img" aria-label="Кухня с открытым холодильником">
+    <rect width="360" height="280" fill="#fff1c9"/>
+    <rect y="200" width="360" height="80" fill="#e7b77a"/>
+    <path d="M0 200h360" stroke="#3a2410" stroke-width="3"/>
+    <g stroke="#3a2410" stroke-width="3">
+      <rect x="18" y="40" width="96" height="160" rx="10" fill="#f4f7fb"/>
+      <rect x="26" y="50" width="80" height="140" rx="6" fill="#e3f1ff"/>
+      <path d="M26 100h80M26 145h80" />
+      <rect x="114" y="40" width="40" height="160" rx="6" fill="#f4f7fb" transform="skewY(8) translate(0 -16)"/>
+      <rect x="170" y="140" width="190" height="60" fill="#c98a4b"/>
+      <rect x="170" y="128" width="190" height="14" fill="#f6d39b"/>
+      <rect x="230" y="40" width="80" height="60" rx="6" fill="#bfe3f7"/>
+      <path d="M270 40v60M230 70h80"/>
+    </g>
+    <text x="66" y="128" text-anchor="middle" font-size="11" fill="#7a8794" font-family="Rubik">пусто…</text>
+    <g data-cat="barsik" data-x="300" data-y="66" data-s=".3" data-sleep="1"></g>
+    <g class="clue" data-id="crumbs" tabindex="0" role="button" aria-label="Крошки">
+      <circle cx="80" cy="232" r="30" fill="transparent"/>
+      <g fill="#8a5a2b"><circle cx="66" cy="230" r="3"/><circle cx="76" cy="236" r="2.5"/><circle cx="86" cy="228" r="3.5"/><circle cx="94" cy="238" r="2"/><circle cx="72" cy="242" r="2"/><rect x="78" y="240" width="10" height="5" rx="1" fill="#e9e2d6" stroke="#8a5a2b" stroke-width="1"/></g>
+    </g>
+    <g class="clue" data-id="note" tabindex="0" role="button" aria-label="Записка">
+      <circle cx="210" cy="118" r="26" fill="transparent"/>
+      <g transform="rotate(-8 210 118)"><rect x="192" y="104" width="38" height="26" fill="#fff" stroke="#3a2410" stroke-width="2.5"/><path d="M198 112h24M198 118h18M198 124h22" stroke="#7a8794" stroke-width="2"/></g>
+    </g>
+    <g class="clue" data-id="fur" tabindex="0" role="button" aria-label="Клок серой шерсти">
+      <circle cx="190" cy="240" r="30" fill="transparent"/>
+      <path d="M172 246 q6-16 14-6 q4-14 12-4 q8-10 12 4 q6 4-2 10 q-18 6-36-4z" fill="#8b8f96" stroke="#3a2410" stroke-width="2.5"/>
+      <path d="M182 244 q4-4 8 0 M194 242 q3-4 7 0" stroke="#5e6268" stroke-width="2" fill="none"/>
+    </g>
+    <g class="clue" data-id="paws" tabindex="0" role="button" aria-label="След кроссовка">
+      <circle cx="300" cy="236" r="34" fill="transparent"/>
+      <g transform="rotate(-20 296 236)"><path d="M286 254q-6-30 8-36q14-4 16 12q2 14-6 26q-8 8-18-2z" fill="#5b4a3a"/><path d="M292 228h12M290 236h14M292 244h12" stroke="#e7b77a" stroke-width="2"/></g>
+    </g>
+  </svg>
+  <div class="say" id="clueSay"><b>Агент Марта</b>Холодильник открыт, Pingui нет. Ищи улики, Настя. Я бы и сама нашла, но у меня лапки.</div>
+  <div id="suspect" class="hide">
+    <p style="margin:6px 0 0;font-weight:700">Итак, кто подозреваемый?</p>
+    <div class="opts" data-quiz="suspect">
+      <button class="opt" data-a="0" data-r="Рыжий? Он максимум сообщник. Кроссовки не его размера.">Соседский рыжий кот</button>
+      <button class="opt" data-a="0" data-r="Барсик спит с утра. Алиби железное: храп записан на диктофон.">Барсик</button>
+      <button class="opt" data-a="1">Доктор Шлакоблок</button>
+    </div>
+  </div>
+  <div id="dossier" class="hide" style="background:#fff6dc;border:3px solid var(--ink);border-radius:8px;padding:14px;margin-top:14px;transform:rotate(-.8deg);box-shadow:5px 5px 0 var(--ink)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:20px">Досье</b><span style="border:3px solid #e5421f;color:#e5421f;font-weight:800;padding:2px 8px;border-radius:6px;transform:rotate(6deg);font-size:13px">СЕКРЕТНО</span></div>
+    <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start">
+      <svg viewBox="20 14 80 90" style="width:96px;height:108px;background:#3b2a66;border:3px solid var(--ink);border-radius:6px" aria-label="Портрет злодея"><g data-cat="nikita" data-x="0" data-y="0" data-s="1"></g></svg>
+      <div style="font-size:15px;line-height:1.45">
+        <div><b>Номер дела:</b> <span style="background:var(--or);padding:0 6px;border-radius:4px;font-weight:800">4</span></div>
+        <div><b>Кличка:</b> Доктор Шлакоблок</div>
+        <div><b>Настоящее имя:</b> Никита Морсков</div>
+        <div><b>Возраст:</b> 26 лет</div>
+        <div><b>Приметы:</b> плащ, щетина, кроссовки 42 размера</div>
+        <div><b>Слабость:</b> не умеет прятаться</div>
+        <div><b>Опасность:</b> особо опасен</div>
+      </div>
+    </div>
+  </div>
+  <button class="btn hide" id="toRoad" data-next>Допросить свидетелей</button>
+</section>
+
+<!-- WITNESSES -->
+<section class="scene" data-s="witness">
+  <style>
+  .wit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .wit button{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px 4px 10px;font-weight:700;font-size:14px}
+  .wit button.seen{background:var(--cream)}
+  .wit svg{display:block;width:100%;height:auto}
+  </style>
+  <h2>Свидетели</h2>
+  <p style="margin:0 0 10px">Выслушай всех троих. Нажимай на свидетеля. Опрошено: <span class="count" id="witN">0 / 3</span></p>
+  <div class="wit" id="wit">
+    <button data-w="0"><svg viewBox="0 0 100 90"><ellipse cx="50" cy="58" rx="28" ry="22" fill="#9aa3b5" stroke="#3a2410" stroke-width="3"/><circle cx="52" cy="30" r="16" fill="#9aa3b5" stroke="#3a2410" stroke-width="3"/><path d="M66 30l12 4l-12 4z" fill="#f0a030" stroke="#3a2410" stroke-width="2"/><circle cx="56" cy="27" r="3" fill="#3a2410"/><path d="M36 46q-8 12 0 22" stroke="#7a8394" stroke-width="5" fill="none"/><path d="M42 78v8M58 78v8" stroke="#f0a030" stroke-width="3"/></svg>Голубь</button>
+    <button data-w="1"><svg viewBox="0 0 100 90"><path d="M72 70q20 4 18-14" stroke="#3a2410" stroke-width="2.5" fill="none"/><ellipse cx="54" cy="62" rx="22" ry="18" fill="#b9b3ad" stroke="#3a2410" stroke-width="3"/><circle cx="34" cy="34" r="12" fill="#b9b3ad" stroke="#3a2410" stroke-width="3"/><circle cx="34" cy="34" r="6" fill="#f2b8b8"/><circle cx="62" cy="34" r="12" fill="#b9b3ad" stroke="#3a2410" stroke-width="3"/><circle cx="62" cy="34" r="6" fill="#f2b8b8"/><circle cx="48" cy="50" r="16" fill="#b9b3ad" stroke="#3a2410" stroke-width="3"/><circle cx="42" cy="48" r="2.5" fill="#3a2410"/><circle cx="54" cy="48" r="2.5" fill="#3a2410"/><circle cx="48" cy="56" r="3" fill="#f08a9a"/></svg>Мышка</button>
+    <button data-w="2"><svg viewBox="0 0 100 90"><ellipse cx="50" cy="66" rx="26" ry="20" fill="#ff9a3c" stroke="#3a2410" stroke-width="3"/><path d="M28 30l4-22l14 14zM72 30l-4-22l-14 14z" fill="#ff9a3c" stroke="#3a2410" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="38" r="22" fill="#ff9a3c" stroke="#3a2410" stroke-width="3"/><path d="M38 36q4-4 8 0M54 36q4-4 8 0" stroke="#3a2410" stroke-width="2.5" fill="none"/><circle cx="47" cy="50" r="3" fill="#8a5a2b"/><circle cx="54" cy="51" r="2.6" fill="#8a5a2b"/><circle cx="50" cy="55" r="2.2" fill="#8a5a2b"/></svg>Рыжий</button>
+  </div>
+  <div class="say" id="witSay"><b>Агент Марта</b>Свидетели доставлены. Двое честные, один что-то скрывает. Слушай внимательно, Настя.</div>
+  <div id="witQ" class="hide">
+    <p style="margin:6px 0 0;font-weight:700">Кто что-то скрывает?</p>
+    <div class="opts" data-quiz="liar">
+      <button class="opt" data-a="0" data-r="Голубь честный. Просто ему никто не верит. Обидно за него.">Голубь</button>
+      <button class="opt" data-a="0" data-r="Мышки не врут. Они только пищат и боятся Барсика.">Мышка</button>
+      <button class="opt" data-a="1">Рыжий</button>
+    </div>
+  </div>
+  <button class="btn hide" id="toChase" data-next>В погоню!</button>
+</section>
+
+<!-- 2 ROAD -->
+<section class="scene" data-s="2">
+  <h2>Погоня на Буханке</h2>
+  <svg class="art" viewBox="0 0 360 200" role="img" aria-label="Буханка едет по загородной дороге">
+    <rect width="360" height="200" fill="#bfe8ff"/>
+    <circle cx="60" cy="44" r="22" fill="#ffd23f"/>
+    <path d="M0 120 Q90 70 180 110 T360 100V200H0Z" fill="#9ccc65"/>
+    <path d="M0 140 Q120 110 220 135 T360 130V200H0Z" fill="#7cb342"/>
+    <rect y="150" width="360" height="34" fill="#6d6259"/>
+    <path d="M10 167h30M70 167h30M130 167h30M190 167h30M250 167h30M310 167h30" stroke="#ffe58a" stroke-width="4"/>
+    <g id="flags"></g>
+    <g id="van" style="transition:transform 1s ease" transform="translate(0 0)">
+      <g transform="translate(14 104)" stroke="#3a2410" stroke-width="3">
+        <path d="M6 54V22Q6 4 26 4H74Q96 4 100 26L102 54Z" fill="#8a9a5b"/>
+        <rect x="16" y="12" width="20" height="16" rx="3" fill="#dff3ff"/>
+        <rect x="42" y="12" width="20" height="16" rx="3" fill="#dff3ff"/>
+        <path d="M70 12H84Q92 12 94 28H70Z" fill="#dff3ff"/>
+        <circle cx="26" cy="56" r="10" fill="#333"/><circle cx="82" cy="56" r="10" fill="#333"/>
+        <circle cx="26" cy="56" r="3" fill="#ddd"/><circle cx="82" cy="56" r="3" fill="#ddd"/>
+      </g>
+      <g data-cat="marta" data-x="50" data-y="111" data-s=".1"></g>
+    </g>
+  </svg>
+  <div class="say bars" id="noteSay"><b>Записка злодея</b><span id="noteTxt"></span></div>
+  <div class="opts" id="roadOpts"></div>
+  <p class="hint" id="roadHint">Развилка <span id="forkN">1</span> из 3</p>
+  <button class="btn hide" id="toPat" data-next>Что там у обочины?</button>
+</section>
+
+<!-- PATIENT -->
+<section class="scene" data-s="patient">
+  <h2>Пациент на дороге</h2>
+  <svg class="art" viewBox="0 0 360 230" role="img" aria-label="Грустный щенок с поднятой лапой у обочины">
+    <rect width="360" height="230" fill="#bfe8ff"/>
+    <path d="M0 120 Q120 90 240 118 T360 110V230H0Z" fill="#9ccc65"/>
+    <rect y="176" width="360" height="54" fill="#6d6259"/>
+    <g transform="translate(250 60)" stroke="#3a2410" stroke-width="2"><circle r="9" fill="#fff"/><circle r="3" fill="#ffd23f"/></g>
+    <g transform="translate(290 80)" stroke="#3a2410" stroke-width="2"><circle r="7" fill="#fff"/><circle r="2.5" fill="#ffd23f"/></g>
+    <g data-cat="nastya" data-x="12" data-y="44" data-s=".8"></g>
+    <g data-cat="barsik" data-x="292" data-y="112" data-s=".3" data-sleep="1"></g>
+    <g id="pup" transform="translate(140 70)" stroke="#3a2410" stroke-width="3" stroke-linejoin="round">
+      <path id="tail" d="M118 70q26-14 22-36" fill="none" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="80" cy="84" rx="48" ry="32" fill="#e3b778"/>
+      <rect x="44" y="96" width="14" height="30" rx="7" fill="#e3b778"/>
+      <rect x="96" y="96" width="14" height="30" rx="7" fill="#e3b778"/>
+      <g id="sorePaw"><rect x="62" y="92" width="14" height="22" rx="7" fill="#e3b778" transform="rotate(-50 69 96)"/></g>
+      <circle cx="40" cy="50" r="32" fill="#e3b778"/>
+      <path d="M14 34q-14 18-4 40q14-6 16-28z" fill="#a8743f"/>
+      <path d="M66 34q14 18 4 40q-14-6-16-28z" fill="#a8743f"/>
+      <ellipse cx="40" cy="64" rx="15" ry="11" fill="#f6dfb8"/>
+      <ellipse cx="40" cy="58" rx="6" ry="4.5" fill="#3a2410"/>
+      <g id="pupEyes"><path d="M28 44q5-4 10 0M42 44q5-4 10 0" fill="none"/><path d="M33 50v4M47 50v4" stroke="#5aa0d8" stroke-width="2.5" stroke-linecap="round"/></g>
+      <path id="pupMouth" d="M34 72q6-4 12 0" fill="none"/>
+    </g>
+    <g id="bandage" style="display:none"><rect x="188" y="186" width="18" height="10" rx="3" fill="#fff" stroke="#3a2410" stroke-width="2" transform="rotate(-50 177 190)"/></g>
+  </svg>
+  <div class="say" id="patSay"><b>Агент Марта</b>Стоп, Настя. У обочины щенок с поджатой лапой. Злодей злодеем, а пациент по расписанию. Барсик пока поспит на травке. Как обычно.</div>
+  <p style="margin:6px 0 0;font-weight:700" id="patQ">С чего начнём?</p>
+  <div class="opts" id="patOpts"></div>
+  <button class="btn hide" id="toMap" data-next>Сделать привал</button>
+</section>
+
+<!-- PHOTO -->
+<section class="scene" data-s="photo">
+  <style>
+  .strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;min-height:58px}
+  .pol{background:#fff;border:2px solid var(--ink);padding:6px 6px 4px;font-size:13px;font-weight:700;transform:rotate(var(--r));animation:in .4s}
+  .pol i{display:block;width:54px;height:34px;background:var(--c);border:2px solid var(--ink);margin-bottom:3px}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6;transition:opacity .25s}
+  </style>
+  <h2>Фотоохота</h2>
+  <p style="margin:0 0 10px">Марта: «Местные звери могли видеть злодея. Сфоткай всех пятерых, они прячутся». Найдено: <span class="count" id="phN">0 / 5</span></p>
+  <svg class="art" id="forest" viewBox="0 0 360 260" role="img" aria-label="Лес, в котором прячутся пять зверей">
+    <rect width="360" height="260" fill="#dff1d0"/>
+    <rect y="190" width="360" height="70" fill="#8cc152"/>
+    <g stroke="#3a2410" stroke-width="3">
+      <rect x="40" y="60" width="26" height="140" fill="#8a5a2b"/><circle cx="53" cy="56" r="44" fill="#6aa84f"/>
+      <rect x="270" y="70" width="24" height="130" fill="#8a5a2b"/><circle cx="282" cy="62" r="40" fill="#5c9a44"/>
+      <path d="M294 118h40" stroke-width="6"/>
+      <ellipse cx="190" cy="190" rx="54" ry="30" fill="#4f8a3a"/>
+    </g>
+    <ellipse cx="53" cy="120" rx="8" ry="11" fill="#3a2410"/>
+    <g data-cat="barsik" data-x="300" data-y="148" data-s=".28" data-sleep="1"></g>
+    <g class="ani" data-n="Белка" data-c="#e08a3c" tabindex="0" role="button" aria-label="Кто-то в дупле"><circle cx="53" cy="118" r="24" fill="transparent"/><path d="M60 118q16-10 8-26q-4 8-8 10" fill="#e08a3c" stroke="#3a2410" stroke-width="2"/><circle cx="53" cy="117" r="6" fill="#e08a3c" stroke="#3a2410" stroke-width="2"/><circle cx="51" cy="116" r="1.5" fill="#3a2410"/></g>
+    <g class="ani" data-n="Ёжик" data-c="#8a6a4a" tabindex="0" role="button" aria-label="Кто-то в траве"><circle cx="110" cy="214" r="26" fill="transparent"/><path d="M92 222q18-28 36 0z" fill="#6b5038" stroke="#3a2410" stroke-width="2"/><path d="M94 214l-4-6M100 206l-2-8M108 202l0-8M116 204l3-7M122 210l5-5" stroke="#3a2410" stroke-width="2"/><circle cx="128" cy="220" r="5" fill="#e9c9a0" stroke="#3a2410" stroke-width="2"/><circle cx="132" cy="220" r="1.5" fill="#3a2410"/><path d="M80 226l6-14 4 14 5-12 4 12" fill="#4f8a3a" stroke="#3a2410" stroke-width="1.5"/></g>
+    <g class="ani" data-n="Лиса" data-c="#ff7a1f" tabindex="0" role="button" aria-label="Кто-то за кустом"><circle cx="200" cy="164" r="26" fill="transparent"/><path d="M186 160l-2-16l10 8zM214 160l2-16l-10 8z" fill="#ff7a1f" stroke="#3a2410" stroke-width="2"/><path d="M184 158q16-6 32 0l-16 18z" fill="#ff7a1f" stroke="#3a2410" stroke-width="2"/><path d="M194 168l6 8l6-8z" fill="#fff"/><circle cx="194" cy="162" r="1.8" fill="#3a2410"/><circle cx="206" cy="162" r="1.8" fill="#3a2410"/><ellipse cx="190" cy="186" rx="40" ry="16" fill="#4f8a3a"/></g>
+    <g class="ani" data-n="Сова" data-c="#a0784e" tabindex="0" role="button" aria-label="Кто-то на ветке"><circle cx="318" cy="100" r="24" fill="transparent"/><ellipse cx="318" cy="102" rx="12" ry="15" fill="#a0784e" stroke="#3a2410" stroke-width="2"/><circle cx="313" cy="97" r="5" fill="#fff" stroke="#3a2410" stroke-width="1.5"/><circle cx="323" cy="97" r="5" fill="#fff" stroke="#3a2410" stroke-width="1.5"/><circle cx="313" cy="97" r="2" fill="#3a2410"/><circle cx="323" cy="97" r="2" fill="#3a2410"/><path d="M316 103l2 3l2-3z" fill="#f0a030"/></g>
+    <g id="vil" style="display:none;cursor:pointer" tabindex="0" role="button" aria-label="Злодей в кустах"><g data-cat="nikita" data-x="150" data-y="110" data-s=".5"></g><ellipse cx="190" cy="192" rx="56" ry="26" fill="#4f8a3a" stroke="#3a2410" stroke-width="3"/><g transform="translate(212 104)"><rect width="92" height="26" rx="8" fill="#fff" stroke="#3a2410" stroke-width="2.5"/><text x="46" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#e5421f" font-family="Rubik">Не снимать!</text></g></g>
+    <g class="ani" data-n="Бабочка" data-c="#ffd23f" tabindex="0" role="button" aria-label="Кто-то над травой"><circle cx="246" cy="226" r="22" fill="transparent"/><path d="M246 226q-14-14-14 0q0 8 14 0q-12 8-6 12q6 0 6-12q14-14 14 0q0 8-14 0q12 8 6 12q-6 0-6-12z" fill="#ffd23f" stroke="#3a2410" stroke-width="1.5"/><path d="M246 218v16" stroke="#3a2410" stroke-width="2"/></g>
+  </svg>
+  <div class="strip" id="strip"></div>
+  <div class="say" id="phSay"><b>Агент Марта</b>Ты же любишь фотографировать? Барсик тоже бы позировал, но он уснул под деревом. Его не считаем.</div>
+  <button class="btn hide" id="toMap2" data-next>Дальше по следу</button>
+  <div id="flash"></div>
+</section>
+
+<!-- 3 MAP -->
+<section class="scene" data-s="3">
+  <h2>Привал</h2>
+  <div class="say"><b>Агент Марта</b>Привал. Пустая бутылка «Шихана» (твоего, между прочим) и карта злодея. Он её порвал, чтобы его не нашли. Наивный. Поверни куски, нажимая на них.</div>
+  <div id="puzzle" style="display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:340px;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--ink)"></div>
+  <div style="display:flex;align-items:center;gap:12px;max-width:420px;margin:10px auto 0"><svg viewBox="0 0 62 64" width="64" height="66" style="flex:none" aria-hidden="true"><g data-cat="barsik" data-x="0" data-y="2" data-s=".29"></g></svg><p style="margin:0;font-weight:500">Барсик: «Это не я спал на карте».</p></div>
+  <div class="say bars hide" id="mapDone"><b>Агент Марта</b>Дача. Злодей прячется на твоей даче. С твоими Pingui. Какая наглость.</div>
+  <button class="btn hide" id="toLair" data-next>На дачу!</button>
+</section>
+
+<!-- 4 LAIR -->
+<section class="scene" data-s="4">
+  <h2>Логово злодея</h2>
+  <svg class="art" id="lair" viewBox="0 0 360 260" role="img" aria-label="Барсик спит у красивой дачи на тайнике с шоколадками"><g id="lairHouse"></g>
+    <g data-cat="nastya" data-x="0" data-y="70" data-s=".76"></g>
+    <g id="zz" font-family="Rubik" font-weight="800" fill="#3a2410"><text x="300" y="120" font-size="20">z</text><text x="316" y="102" font-size="26">Z</text></g>
+    <g transform="translate(236 226)"><rect width="110" height="26" rx="8" fill="#6b3c1a" stroke="#3a2410" stroke-width="3"/><rect x="8" y="12" width="94" height="10" rx="4" fill="#f3efe6"/><text x="55" y="21" text-anchor="middle" font-size="9" font-weight="800" fill="#6b3c1a" font-family="Rubik">PINGUI</text></g>
+    <g id="barsikLair" style="cursor:pointer" tabindex="0" role="button" aria-label="Почесать Барсику пузо"><g data-cat="barsik" data-x="232" data-y="112" data-s=".58" data-sleep="1"></g></g>
+  </svg>
+  <div class="say bars" id="lairSay"><b>Агент Марта</b>Злодея не видно, но он где-то рядом. А Барсик уже залез в его тайник и спит. Прямо на части Pingui. Почеши ему пузо, чтобы проснулся. Нажимай на Барсика. <span class="count" id="tapN"></span></div>
+  <div id="bargain" class="hide">
+    <div class="say bars"><b>Барсик</b>М-м-м… Настя? Я нашёл тайник. Сам. Отдам Pingui, если угадаешь три моих любимых занятия. Выбери три.</div>
+    <div class="opts" id="hobbies"></div>
+    <button class="btn" id="checkH">Проверить</button>
+    <p class="hint" id="hRes"></p>
+  </div>
+  <button class="btn hide" id="toEnd" data-next>Зайти в дом</button>
+</section>
+
+<!-- PAINT -->
+<section class="scene" data-s="paint">
+  <style>
+  .pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+  .pal button{min-height:52px;border:3px solid var(--ink);border-radius:14px;font-weight:800;font-size:18px;background:var(--c)}
+  .pal button.on{box-shadow:0 0 0 4px var(--or);transform:translateY(-3px)}
+  #pic [data-n]{cursor:pointer;transition:fill .3s}
+  #pic text{pointer-events:none;font:700 13px Rubik,sans-serif;fill:#8a7a66}
+  </style>
+  <h2>Последний штрих</h2>
+  <div class="say" id="pSay"><b>Агент Марта</b>На стене дачи пустая рамка. Я нашла твою раскраску по номерам. Выбери цвет, потом нажимай на поля с тем же номером.</div>
+  <svg class="art" id="pic" viewBox="0 0 300 220" role="img" aria-label="Раскраска по номерам: кит в море на закате" style="max-width:420px;margin:0 auto;border-width:8px;border-color:#8a5a2b">
+    <g stroke="#3a2410" stroke-width="2">
+      <rect data-n="1" width="300" height="120" fill="#fff"/>
+      <circle data-n="2" cx="230" cy="70" r="30" fill="#fff"/>
+      <rect data-n="3" y="120" width="300" height="100" fill="#fff"/>
+      <path data-n="4" d="M60 160q20-50 90-44q46 4 56 34l26-24l-2 34l18 12l-40-2q-30 18-90 12q-50-6-58-22z" fill="#fff"/>
+      <path data-n="5" d="M80 168q60 16 130-2q-10 18-60 20q-50 2-70-18z" fill="#fff"/>
+      <path data-n="5" d="M0 200q25-10 50 0t50 0 50 0 50 0 50 0 50 0v20H0z" fill="#fff"/>
+    </g>
+    <text x="40" y="40">1</text><text x="225" y="75">2</text><text x="20" y="150">3</text><text x="120" y="148">4</text><text x="140" y="180">5</text><text x="270" y="214">5</text>
+  </svg>
+  <div class="pal" id="pal"></div>
+  <div style="display:flex;align-items:center;gap:12px;max-width:420px;margin:10px auto 0"><svg viewBox="0 0 62 64" width="64" height="66" style="flex:none" aria-hidden="true"><g data-cat="barsik" data-x="0" data-y="2" data-s=".29"></g></svg><p style="margin:0;font-weight:500">Барсик: «Я позирую для кита».</p></div>
+  <p class="hint" id="pHint">Закрашено: <span id="pN">0 / 6</span></p>
+  <button class="btn hide" id="toFinal" data-next>Повесить на стену и искать злодея</button>
+</section>
+
+<!-- HIDE -->
+<section class="scene" data-s="hide">
+  <h2>Прятки</h2>
+  <svg class="art" id="seek" viewBox="0 0 360 260" role="img" aria-label="Отремонтированная дача с четырьмя укрытиями: яблоня, бочка, плед, сарай"><g id="seekHouse"></g>
+    <g stroke="#3a2410" stroke-width="3">
+      <rect x="282" y="132" width="70" height="66" fill="#c98a4b"/><path d="M276 136L317 108L358 136Z" fill="#8a5a2b"/><rect x="304" y="152" width="26" height="46" fill="#7a5a3a"/>
+      <rect x="84" y="164" width="28" height="36" rx="6" fill="#8a5a2b"/><path d="M84 174h28M84 190h28" stroke-width="2.5"/>
+      <path d="M144 214q30-26 60 0z" fill="#ff8a1f"/><path d="M152 210l10-12M168 206l6-14M184 208l4-12" stroke="#fff6dc" stroke-width="3"/>
+    </g>
+    <g data-cat="barsik" data-x="222" data-y="176" data-s=".34"></g>
+    <g id="spots"></g>
+    <g id="foundVil" style="display:none"><g data-cat="nikita" data-x="196" data-y="88" data-s=".72" data-up="1"></g></g>
+  </svg>
+  <div class="say bars" id="seekSay"><b>Барсик</b>*нюх-нюх* Он здесь. Пахнет кроссовками и Pingui. Проверь укрытия: яблоню, бочку, плед и сарай.</div>
+  <button class="btn hide" id="toArrest" data-next>Задержать злодея!</button>
+</section>
+
+<!-- 5 FINAL -->
+<section class="scene" data-s="5">
+  <style>
+  #whale{animation:drift 7s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+  .fixme{cursor:pointer}
+  .note{background:#fff;border:3px solid var(--ink);border-radius:6px;padding:20px 18px;margin-top:16px;transform:rotate(-1.2deg);box-shadow:6px 6px 0 var(--or)}
+  .note p{margin:0 0 8px}
+  </style>
+  <svg class="art" viewBox="0 0 360 260" role="img" aria-label="Дача на закате: злодей с поднятыми руками сдаётся Насте, Марте и Барсику, облако в форме кита"><g id="finalHouse"></g>
+    <g id="whale"><path d="M206 52q6-22 34-20q24 2 32 16q10-8 16-14q-2 12-8 18q10 4 16 10q-12 0-22-2q-10 12-34 12q-26 0-34-20z" fill="#fff" opacity=".92"/><path d="M226 30q-4-10-10-12M226 30q2-12 8-16M226 30q8-6 14-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="216" cy="48" r="2.2" fill="#7a8794"/></g>
+    <g data-cat="marta" data-x="6" data-y="152" data-s=".5"></g>
+    <g data-cat="nastya" data-x="88" data-y="88" data-s=".76"></g>
+    <g data-cat="nikita" data-x="196" data-y="86" data-s=".76" data-up="1"></g>
+    <g transform="translate(250 222)"><path d="M0 28Q-4 4 10 0h28q14 4 10 28z" fill="#c9a26b" stroke="#3a2410" stroke-width="2.5"/><text x="24" y="20" text-anchor="middle" font-size="8" font-weight="800" fill="#6b3c1a" font-family="Rubik">PINGUI</text></g>
+    <g data-cat="barsik" data-x="290" data-y="166" data-s=".38"></g>
+  </svg>
+  <div class="say bars"><b>Доктор Шлакоблок</b>Сдаюсь, отряд! Вы меня нашли. Pingui возвращаю, все до одного.</div>
+  <div class="say"><b>Агент Марта</b>Настя, злодей задержан. Твой приговор?</div>
+  <div class="opts" id="verdict">
+    <button class="opt" data-v="Отпустить. Без Pingui он и так наказан.">Отпустить: без Pingui он и так наказан</button>
+    <button class="opt" data-v="Отдать Барсику на перевоспитание.">Отдать Барсику на перевоспитание</button>
+    <button class="opt" data-v="Сто приседаний. Прямо сейчас.">Сто приседаний прямо сейчас</button>
+  </div>
+  <div id="afterV" class="hide">
+    <div class="say" id="vSay"></div>
+    <div class="say bars"><b>Барсик</b>Pingui я не ел. Почти. И нашёл его, кстати, я.</div>
+    <div class="say bars"><b>Доктор Шлакоблок</b>Ладно, раскрою последнюю тайну. Настоящие Pingui спрятаны в контейнере с замком. Код ты уже собрала.</div>
+    <div class="big" aria-label="Код 4 7 2"><span>4</span><span>7</span><span>2</span></div>
+    <div class="note"><p style="font-size:14px;opacity:.7">Доктор Шлакоблок, уходя:</p><p style="font-size:20px;font-weight:700;margin:0">План был простой — чтобы ты улыбнулась.</p></div>
+  </div>
+  <div id="afterV2" class="hide"><p class="hint" style="text-align:center;margin-top:22px">P.S. Контейнер ждёт тебя рядом с цветами.</p>
+  <button class="btn" id="again" style="background:#fff">Пройти ещё раз</button></div>
+</section>
+
+</main>
+
+<script>
+{
+const INK='#3a2410';
+function nastya(){
+  const SK='#f7d6c4',HA='#b39274',HL='#cdb08f',TS='#5a3fd0';
+  return `<path d="M30 60Q26 24 60 22Q94 24 90 60L94 128Q60 138 26 128Z" fill="${HA}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="22" y="100" width="76" height="62" rx="16" fill="#ff8a1f" stroke="${INK}" stroke-width="3"/>
+  <rect x="44" y="160" width="15" height="46" rx="5" fill="#2b2b30" stroke="${INK}" stroke-width="3"/><rect x="61" y="160" width="15" height="46" rx="5" fill="#2b2b30" stroke="${INK}" stroke-width="3"/>
+  <ellipse cx="50" cy="208" rx="11" ry="6" fill="#fff" stroke="${INK}" stroke-width="3"/><ellipse cx="70" cy="208" rx="11" ry="6" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <path d="M30 96Q60 86 90 96L104 124L92 130L88 120L90 168Q60 174 30 168L32 120L28 130L16 124Z" fill="${TS}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M44 92L40 132M76 92L80 132" stroke="#e0701a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M18 128q-4 22 6 34M102 128q4 22-6 34" stroke="${INK}" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M18 128q-4 22 6 34M102 128q4 22-6 34" stroke="${SK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M30 96Q60 86 90 96L104 124L92 130L88 120L28 120L28 130L16 124Z" fill="${TS}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30.5 120h59" stroke="${TS}" stroke-width="7"/>
+  <circle cx="25" cy="164" r="6.5" fill="${SK}" stroke="${INK}" stroke-width="2.5"/><circle cx="95" cy="164" r="6.5" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>
+  <path d="M91 157l10 2" stroke="#e5421f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="53" y="78" width="14" height="14" fill="${SK}"/>
+  <ellipse cx="60" cy="58" rx="25" ry="28" fill="${SK}" stroke="${INK}" stroke-width="3"/>
+  <path d="M60 30Q38 32 34 58Q34 86 30 110L40 112Q40 80 44 56Q50 38 60 34Q70 38 76 56Q80 80 80 112L90 110Q86 86 86 58Q82 32 60 30Z" fill="${HA}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+  
+  <path d="M46 52q5-3 10 0M64 52q5-3 10 0" stroke="#8a6a4e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="51" cy="60" rx="4.2" ry="5" fill="#fff"/><ellipse cx="69" cy="60" rx="4.2" ry="5" fill="#fff"/>
+  <circle cx="51.5" cy="61" r="3" fill="#6f8ca6"/><circle cx="69.5" cy="61" r="3" fill="#6f8ca6"/><circle cx="52" cy="61" r="1.4" fill="#222"/><circle cx="70" cy="61" r="1.4" fill="#222"/>
+  <path d="M46 58q5-5 10-1M64 57q5-4 10 1" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M46 58l-3-2M74 58l3-2" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="45" cy="71" r="5" fill="#f4a0a0" opacity=".55"/><circle cx="75" cy="71" r="5" fill="#f4a0a0" opacity=".55"/>
+  <path d="M60 64q-3 5 0 7" stroke="#c99a84" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="57.5" cy="70.5" r="1.4" fill="#c8ccd2" stroke="#7a7a7a" stroke-width=".6"/>
+  <path d="M53 77q7 4 14-1" stroke="#c4546a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="60" cy="34" rx="42" ry="9" fill="#e9d39b" stroke="${INK}" stroke-width="3"/>
+  <path d="M38 33Q38 10 60 10Q82 10 82 33Z" fill="#e9d39b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M38 28Q60 34 82 28" stroke="#ff8a1f" stroke-width="5" fill="none"/>`;
+}
+function nikita(up){
+  const SK='#f3cdb4',HA='#6b4a2e',J='#2f3a52';
+  const arms=up
+    ?`<path d="M30 102L16 46M90 102L104 46" stroke="${INK}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M30 102L16 46M90 102L104 46" stroke="${SK}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="15" cy="42" r="7" fill="${SK}" stroke="${INK}" stroke-width="2.5"/><circle cx="105" cy="42" r="7" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>`
+    :`<path d="M22 112q-6 26 2 46M98 112q6 26-2 46" stroke="${INK}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M22 112q-6 26 2 46M98 112q6 26-2 46" stroke="${SK}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="24" cy="160" r="7" fill="${SK}" stroke="${INK}" stroke-width="2.5"/><circle cx="96" cy="160" r="7" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>`;
+  const sleeves=up
+    ?`<path d="M30 96L22 70L38 66L44 98Z M90 96L98 70L82 66L76 98Z" fill="#fbfbf8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`
+    :`<path d="M30 96L16 122L28 128L36 110Z M90 96L104 122L92 128L84 110Z" fill="#fbfbf8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+  return `<path d="M28 92L4 206Q60 220 116 206L92 92Z" fill="#1d1d22" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M12 200Q60 212 108 200" stroke="#ff8a1f" stroke-width="4" fill="none"/>
+  <rect x="43" y="158" width="16" height="48" rx="5" fill="${J}" stroke="${INK}" stroke-width="3"/><rect x="61" y="158" width="16" height="48" rx="5" fill="${J}" stroke="${INK}" stroke-width="3"/>
+  <ellipse cx="49" cy="208" rx="12" ry="6" fill="#fff" stroke="${INK}" stroke-width="3"/><ellipse cx="71" cy="208" rx="12" ry="6" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  ${arms}
+  <path d="M32 94Q60 86 88 94L90 164Q60 170 30 164Z" fill="#fbfbf8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  ${sleeves}
+  <path d="M50 92q10 8 20 0" stroke="#d8d8d0" stroke-width="3" fill="none"/>
+  <path d="M30 94L18 72L44 90Z M90 94L102 72L76 90Z" fill="#ff8a1f" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="53" y="76" width="14" height="16" fill="${SK}"/>
+  <ellipse cx="35" cy="60" rx="5" ry="7" fill="${SK}" stroke="${INK}" stroke-width="2.5"/><ellipse cx="85" cy="60" rx="5" ry="7" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>
+  <path d="M36 50Q36 26 60 26Q84 26 84 50L84 66Q82 84 60 88Q38 84 36 66Z" fill="${SK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 70Q46 86 60 88Q74 86 78 70Q70 78 60 78Q50 78 42 70Z" fill="#b7987f" opacity=".45"/>
+  <path d="M35 52Q32 22 60 20Q88 22 85 52Q82 40 76 36Q66 40 48 36Q40 40 35 52Z" fill="${HA}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M48 36Q58 30 74 34" stroke="#8a6646" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M43 48l14 1M63 47q7-5 15 0" stroke="#4a3220" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="56" rx="4.5" ry="3.6" fill="#fff"/><ellipse cx="70" cy="56" rx="4.5" ry="3.8" fill="#fff"/>
+  <circle cx="50.5" cy="56.5" r="2.6" fill="#8fa58a"/><circle cx="70.5" cy="56.5" r="2.6" fill="#8fa58a"/><circle cx="51" cy="56.5" r="1.2" fill="#222"/><circle cx="71" cy="56.5" r="1.2" fill="#222"/>
+  <path d="M45 54q5-3 10 0M65 54q5-3 10 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <path d="M60 58q-3 8 0 11q3 1 5-1" stroke="#b98a74" stroke-width="2" fill="none" stroke-linecap="round"/>
+  ${up?`<ellipse cx="60" cy="78" rx="5" ry="4" fill="#7a2f2f"/><path d="M88 40q4 6 0 9q-4-3 0-9z" fill="#9ad0f5" stroke="${INK}" stroke-width="1.5"/>`:`<path d="M52 76q9 4 17-3" stroke="#a05050" stroke-width="2.8" fill="none" stroke-linecap="round"/>`}`;
+}
+function barsik(sleep,crown){
+  const G='#8b8f96',D='#62666d';
+  const eyes=sleep
+    ?`<path d="M70 82Q80 90 90 82M110 82Q120 90 130 82" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    :`<ellipse cx="80" cy="82" rx="10" ry="8" fill="#d6d98e" stroke="${INK}" stroke-width="2"/><ellipse cx="120" cy="82" rx="10" ry="8" fill="#d6d98e" stroke="${INK}" stroke-width="2"/>
+      <ellipse cx="81" cy="84" rx="2.6" ry="4.5" fill="#222"/><ellipse cx="119" cy="84" rx="2.6" ry="4.5" fill="#222"/>
+      <path d="M68 72L92 72L92 79L68 83Z M108 72L132 72L132 83L108 79Z" fill="${G}"/>
+      <path d="M68 83L92 79M108 79L132 83" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70 85Q80 92 90 86M110 86Q120 92 130 85" stroke="#f4f1ea" stroke-width="2" fill="none"/>`;
+  return `<ellipse cx="100" cy="148" rx="68" ry="56" fill="${G}" stroke="${INK}" stroke-width="3"/>
+  <path d="M48 130q12 4 18-6M42 152q14 2 20-8M140 124q10 6 18-2M146 150q10 4 18-4" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="100" cy="150" rx="26" ry="30" fill="#a3a7ad"/>
+  <path d="M86 140q14 6 28 0M88 156q12 5 24 0" stroke="${D}" stroke-width="3" fill="none"/>
+  <ellipse cx="80" cy="198" rx="15" ry="9" fill="#9a9ea5" stroke="${INK}" stroke-width="3"/><ellipse cx="120" cy="198" rx="15" ry="9" fill="#9a9ea5" stroke="${INK}" stroke-width="3"/>
+  <path d="M56 54Q54 22 66 22Q78 26 88 40Z M144 54Q146 22 134 22Q122 26 112 40Z" fill="${G}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M62 44Q62 30 67 30Q74 34 80 40Z M138 44Q138 30 133 30Q126 34 120 40Z" fill="#d9a7a0"/>
+  <ellipse cx="100" cy="80" rx="56" ry="47" fill="${G}" stroke="${INK}" stroke-width="3"/>
+  <path d="M92 40v18M100 37v20M108 40v18M50 74q8-2 14 4M150 74q-8-2-14 4" stroke="${D}" stroke-width="4" stroke-linecap="round"/>
+  ${eyes}
+  <ellipse cx="91" cy="102" rx="11" ry="8" fill="#f4f1ea"/><ellipse cx="109" cy="102" rx="11" ry="8" fill="#f4f1ea"/>
+  <path d="M94 92h12l-6 7z" fill="#b07c6a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M93 110Q100 105 107 110" stroke="${INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M84 101L46 94M84 105L44 108M116 101L154 94M116 105L156 108" stroke="#fff" stroke-width="1.6"/>
+  ${crown?`<path d="M74 40L78 16L90 30L100 10L110 30L122 16L126 40Z" fill="#f5c518" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="30" r="3.5" fill="#e5421f"/>`:''}`;
+}
+function marta(glasses){
+  const G='#7d8189',W='#fbfaf6';
+  const eyes=glasses
+    ?`<rect x="64" y="72" width="30" height="20" rx="9" fill="#1d1d1f"/><rect x="106" y="72" width="30" height="20" rx="9" fill="#1d1d1f"/><path d="M94 80h12M64 78L54 74M136 78L146 74" stroke="#1d1d1f" stroke-width="4"/><path d="M70 77l8 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`
+    :`<ellipse cx="80" cy="84" rx="10" ry="7" fill="#d58a2e" stroke="${INK}" stroke-width="2"/><ellipse cx="120" cy="84" rx="10" ry="7" fill="#d58a2e" stroke="${INK}" stroke-width="2"/>
+      <ellipse cx="80" cy="85" rx="2.4" ry="4.5" fill="#222"/><ellipse cx="120" cy="85" rx="2.4" ry="4.5" fill="#222"/>
+      <path d="M69 80Q80 75 91 81M109 81Q120 75 131 80" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return `<ellipse cx="102" cy="150" rx="62" ry="52" fill="${W}" stroke="${INK}" stroke-width="3"/>
+  <path d="M120 100Q170 104 164 150Q150 130 126 130Z" fill="${G}"/>
+  <ellipse cx="96" cy="150" rx="22" ry="26" fill="#f6dcc4" opacity=".8"/>
+  <ellipse cx="82" cy="196" rx="14" ry="8" fill="${W}" stroke="${INK}" stroke-width="3"/><ellipse cx="116" cy="196" rx="14" ry="8" fill="${W}" stroke="${INK}" stroke-width="3"/>
+  <path d="M58 56L58 12L90 38Z M142 56L142 12L110 38Z" fill="${G}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M64 46L64 24L82 38Z M136 46L136 24L118 38Z" fill="#e8aaa4"/>
+  <ellipse cx="100" cy="82" rx="48" ry="44" fill="${W}" stroke="${INK}" stroke-width="3"/>
+  <path d="M53 84Q50 38 100 38Q150 38 147 84Q132 72 114 76L100 96L86 76Q68 72 53 84Z" fill="${G}"/>
+  <ellipse cx="100" cy="82" rx="48" ry="44" fill="none" stroke="${INK}" stroke-width="3"/>
+  ${eyes}
+  <path d="M95 98h10l-5 6z" fill="#f0a0a0" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100 104q-4 6-9 4M100 104q5 6 11 2" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M86 104L50 98M86 108L48 112M114 104L150 98M114 108L152 112" stroke="#d9d4c9" stroke-width="1.6"/>`;
+}
+document.querySelectorAll('[data-cat]').forEach(g=>{
+  const d=g.dataset,s=+d.s||1;
+  if(s<.2){g.remove();return}
+  g.setAttribute('transform',`translate(${d.x} ${d.y}) scale(${s})`);
+  g.innerHTML=d.cat==='nikita'?nikita(!!d.up):d.cat==='nastya'?nastya():d.cat==='barsik'?barsik(!!d.sleep,!!d.crown):marta(!!d.glasses);
+});
+
+const scenes=[...document.querySelectorAll('.scene')];
+const dots=document.getElementById('dots');
+dots.innerHTML=scenes.map(()=>'<i></i>').join('');
+let step=0;
+function show(i){
+  step=i;
+  scenes.forEach((s,k)=>s.classList.toggle('on',k===i));
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k<=i));
+  scrollTo({top:0,behavior:'smooth'});
+  if(scenes[i].querySelector('#puzzle'))buildPuzzle();
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(step+1)));
+
+const CODE=[4,7,2];
+function digit(i){const c=document.getElementById('code');c.classList.add('on');const el=c.querySelectorAll('i')[i];if(el.classList.contains('got'))return;el.textContent=CODE[i];el.classList.add('got')}
+/* scene 1 */
+const found=new Set();
+const clueTxt={
+  crumbs:'Обёртки и крошки. Злодей ел прямо на месте преступления. Нагло.',
+  paws:'След кроссовка. Сорок второй размер. Это точно не кот.',
+  note:'Записка: «Это не я. Д. Ш.». Классическое признание.',
+  fur:'Серая шерсть? Это наш Барсик, вон он спит на столешнице. Отставить.'
+};
+const say=document.getElementById('clueSay');
+document.querySelectorAll('.clue').forEach(c=>{
+  const act=()=>{
+    const id=c.dataset.id;
+    say.innerHTML='<b>Агент Марта</b>'+clueTxt[id];
+    if(id==='fur')return;
+    if(!found.has(id)){
+      found.add(id);
+      const r=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      const t=c.querySelector('circle');
+      r.setAttribute('cx',t.getAttribute('cx'));r.setAttribute('cy',t.getAttribute('cy'));r.setAttribute('r',+t.getAttribute('r')-4);
+      r.setAttribute('fill','none');r.setAttribute('stroke','#ff8a1f');r.setAttribute('stroke-width','4');r.setAttribute('stroke-dasharray','6 5');
+      c.appendChild(r);
+    }
+    document.getElementById('clueN').textContent=found.size+' / 3';
+    if(found.size===3)document.getElementById('suspect').classList.remove('hide');
+  };
+  c.addEventListener('click',act);
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+});
+function quiz(wrap,onOk,sayEl,who){
+  wrap.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    if(o.dataset.a==='1'){o.classList.add('ok');wrap.querySelectorAll('.opt').forEach(x=>x.disabled=true);onOk()}
+    else{o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');if(sayEl)sayEl.innerHTML='<b>'+who+'</b>'+o.dataset.r}
+  }));
+}
+quiz(document.querySelector('[data-quiz=suspect]'),()=>{
+  say.innerHTML='<b>Агент Марта</b>Доктор Шлакоблок. Кроссовок, записка, наглость — всё сходится. Я как Менталист, только с хвостом. Вот его досье. Номер дела 4 — это первая цифра кода от тайника. Но без показаний суд не примет.';
+  document.getElementById('dossier').classList.remove('hide');digit(0);document.getElementById('toRoad').classList.remove('hide');
+},say,'Агент Марта');
+
+/* scene 2 */
+const forks=[
+  {n:'Не ищите меня. Я поехал через лес. Ой. Зачем я это написал. Д. Ш.',o:[['Через лес',1],['Через стройку',0,'Он же сам написал: лес. Злодей, но честный.'],['Через пляж',0,'Пляж? Посреди леса? Он же сам написал: лес.']]},
+  {n:'Только не ищите меня у ромашкового поля. Там меня точно нет. А к лилиям я не поехал: Настя их не любит, даже злодеи это знают. Д. Ш.',o:[['Поле лилий',0,'Лилии? Даже злодей туда не поехал.'],['Ромашковое поле',1]]},
+  {n:'Прячусь там, где яблоня, ромашки и вас нет. Pingui со мной. Ха-ха. Д. Ш.',o:[['В «Спар» за водой «Ягодки»',0,'«Ягодки» — святое, но нет. Там нет яблони.'],['На дачу',1],['В гараж',0,'В гараже нет яблони. Только Барсик однажды там спал.']]}
+];
+let fork=0;
+const noteTxt=document.getElementById('noteTxt'),roadOpts=document.getElementById('roadOpts'),noteSay=document.getElementById('noteSay'),van=document.getElementById('van'),flags=document.getElementById('flags');
+function renderFork(){
+  const f=forks[fork];
+  noteSay.innerHTML='<b>Записка злодея</b>'+f.n;
+  document.getElementById('forkN').textContent=fork+1;
+  roadOpts.innerHTML=f.o.map(([t,a,r])=>`<button class="opt" data-a="${a}" data-r="${r||''}">${t}</button>`).join('');
+  quiz(roadOpts,()=>{
+    fork++;
+    van.setAttribute('transform',`translate(${fork*78} 0)`);
+    flags.innerHTML+=`<g transform="translate(${fork*78+40} 118)"><path d="M0 30V0" stroke="#3a2410" stroke-width="3"/><path d="M0 0h20l-5 6 5 6H0z" fill="${['#7cb342','#ffd23f','#2f8fc7'][fork-1]}" stroke="#3a2410" stroke-width="2"/></g>`;
+    setTimeout(()=>{
+      if(fork<3)renderFork();
+      else{noteSay.innerHTML='<b>Агент Марта</b>Барсик в багажнике уронил компас. Неважно, нюх у меня лучше. Сбавь скорость, Настя: на обочине кто-то сидит.';roadOpts.innerHTML='';document.getElementById('roadHint').classList.add('hide');document.getElementById('toPat').classList.remove('hide')}
+    },900);
+  },noteSay,'Агент Марта');
+}
+renderFork();
+
+/* witnesses */
+const witTxt=[
+  '<b>Голубь</b>Я видел подозрительного типа с огромным пакетом Pingui! Он хихикал. Но я голубь, мне никто никогда не верит.',
+  '<b>Мышка</b>Пи! Я видела великана размером с холодильник. Он топал и ронял крошки. Одну я съела. Это улика? Пи.',
+  '<b>Рыжий, соседский кот</b>Ничего не знаю. Pingui? Какой ещё Pingui? Я вообще мимо шёл. *хрум-хрум*'
+];
+const wSeen=new Set(),witSay=document.getElementById('witSay');
+document.querySelectorAll('#wit button').forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.w;witSay.innerHTML=witTxt[i];b.classList.add('seen');wSeen.add(i);
+  document.getElementById('witN').textContent=wSeen.size+' / 3';
+  if(wSeen.size===3)document.getElementById('witQ').classList.remove('hide');
+}));
+quiz(document.querySelector('[data-quiz=liar]'),()=>{
+  witSay.innerHTML='<b>Рыжий</b>Ладно, ладно! Шлакоблок дал мне немного корма, чтобы я молчал. Он уехал за город. Сказал: «Там меня кончелыжки точно не найдут».';
+  document.getElementById('toChase').classList.remove('hide');
+},witSay,'Агент Марта');
+
+/* photo */
+const phFound=new Set(),strip=document.getElementById('strip'),flash=document.getElementById('flash');
+const phTxt={'Белка':'Белка в дупле. Смотрит на тебя как Барсик на пустую миску.','Ёжик':'Ёжик. Колючий, но добрый. Кого-то напоминает, Настя.','Лиса':'Лиса! Хитрая. Почти как я. Почти.','Сова':'Сова показывает крылом на восток. Туда, где дача. Спасибо, коллега.','Бабочка':'Бабочка жёлтая. Твой цвет, Настя.'};
+document.querySelectorAll('.ani').forEach(a=>{
+  const act=()=>{
+    const n=a.dataset.n;if(phFound.has(n))return;phFound.add(n);
+    flash.style.opacity=.9;setTimeout(()=>flash.style.opacity=0,120);
+    strip.insertAdjacentHTML('beforeend',`<div class="pol" style="--r:${(Math.random()*8-4).toFixed(1)}deg;--c:${a.dataset.c}"><i></i>${n}</div>`);
+    document.getElementById('phN').textContent=phFound.size+' / 5';
+    document.getElementById('phSay').innerHTML='<b>Агент Марта</b>'+phTxt[n]+(phFound.size===5?' Стоп. В кустах кто-то шевелится. Снимай!':'');
+    if(phFound.size===5)document.getElementById('vil').style.display='';
+  };
+  a.addEventListener('click',act);
+  a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+});
+
+const vil=document.getElementById('vil');
+const snapVil=()=>{
+  if(vil.dataset.done)return;vil.dataset.done=1;
+  flash.style.opacity=.9;setTimeout(()=>flash.style.opacity=0,120);
+  strip.insertAdjacentHTML('beforeend',`<div class="pol" style="--r:3deg;--c:#1d1d22"><i></i>Злодей! · 7</div>`);digit(1);
+  setTimeout(()=>vil.style.display='none',500);
+  document.getElementById('phSay').innerHTML='<b>Агент Марта</b>Улика века! Доктор Шлакоблок собственной персоной. Заорал «Не снимать!» и убежал в сторону дачи. Поздно, кадр наш. А на снимке видно: на плаще у него цифра 7. Вторая цифра кода!';
+  document.getElementById('toMap2').classList.remove('hide');
+};
+vil.addEventListener('click',snapVil);
+vil.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();snapVil()}});
+
+/* paint */
+const COL=['#fff1b8','#ff8a1f','#4aa8d8','#3d5f86','#ffffff'];
+const COL5='#e9f6ff';
+let cur=0,painted=0;
+const pal=document.getElementById('pal');
+pal.innerHTML=COL.map((c,i)=>`<button data-c="${i+1}" style="--c:${i===4?COL5:c}" aria-label="Цвет ${i+1}">${i+1}</button>`).join('');
+pal.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.c;pal.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+const pSay=document.getElementById('pSay');
+document.querySelectorAll('#pic [data-n]').forEach(r=>r.addEventListener('click',()=>{
+  if(r.dataset.done)return;
+  if(!cur){pSay.innerHTML='<b>Агент Марта</b>Сначала выбери цвет внизу, Настя. Даже Барсик это знает. Ну, не знает, но всё равно.';return}
+  if(+r.dataset.n!==cur){pSay.innerHTML='<b>Агент Марта</b>Это поле номер '+r.dataset.n+', а у тебя цвет '+cur+'. Смело, но нет.';return}
+  r.dataset.done=1;r.setAttribute('fill',cur===5?COL5:COL[cur-1]);painted++;
+  document.getElementById('pN').textContent=painted+' / 6';
+  if(painted===6){
+    document.querySelectorAll('#pic text').forEach(t=>t.style.display='none');
+    pSay.innerHTML='<b>Агент Марта</b>Кит. Конечно, кит. Повесим над камином. Барсик говорит, что это его портрет. Нет, Барсик.';
+    document.getElementById('toFinal').classList.remove('hide');document.getElementById('pHint').classList.add('hide');
+  }
+}));
+
+/* patient */
+const pat=[
+  {q:'С чего начнём?',o:[['Осмотреть лапу',1],['Угостить его Pingui',0,'Шоколад собакам нельзя, Настя. Ты же ветеринар. Я просто проверяла тебя.'],['Позвонить Барсику',0,'Барсик не берёт трубку с 2019 года. Он спит.']]},
+  {q:'В лапе заноза. Что делаем?',o:[['Гипс на всего щенка, на всякий случай',0,'Что за тряхомудия, Настя? Он же не мумия.'],['Аккуратно вынуть и обработать',1],['Спеть ему, пусть отвлечётся',0,'Петь буду я, а это опасно для всех.']]}
+];
+let pk=0;const patOpts=document.getElementById('patOpts'),patSay=document.getElementById('patSay');
+function renderPat(){
+  document.getElementById('patQ').textContent=pat[pk].q;
+  patOpts.innerHTML=pat[pk].o.map(([t,a,r])=>`<button class="opt" data-a="${a}" data-r="${r||''}">${t}</button>`).join('');
+  quiz(patOpts,()=>{
+    pk++;
+    if(pk===1){patSay.innerHTML='<b>Агент Марта</b>Так и знала: заноза. Профессионально, Настя. Я бы сделала так же, но у меня лапки.';setTimeout(renderPat,700)}
+    else{
+      document.getElementById('bandage').style.display='';
+      document.getElementById('sorePaw').style.display='none';
+      document.getElementById('pupEyes').innerHTML='<path d="M28 47q5-6 10 0M42 47q5-6 10 0" fill="none"/>';
+      document.getElementById('pupMouth').setAttribute('d','M30 70q10 10 20 0');
+      document.getElementById('tail').animate([{transform:'rotate(-14deg)'},{transform:'rotate(14deg)'}],{duration:220,iterations:12,direction:'alternate',transformOrigin:'118px 70px'});
+      patSay.innerHTML='<b>Агент Марта</b>Пациент здоров и счастлив. И, кажется, ты опять отдала ему свой бутерброд. Классика. Он лает в сторону дачи: значит, злодей проезжал тут.';
+      document.getElementById('patQ').classList.add('hide');patOpts.innerHTML='';
+      document.getElementById('toMap').classList.remove('hide');
+    }
+  },patSay,'Агент Марта');
+}
+renderPat();
+
+/* scene 3 */
+const MAP=`<rect width="280" height="280" fill="#f3dfb1"/>
+<path d="M170 0Q150 60 190 110Q230 150 200 200Q180 250 220 280H280V0Z" fill="#6fb7e0"/>
+<path d="M176 0Q156 60 196 110Q236 150 206 200Q186 250 226 280" stroke="#3a2410" stroke-width="3" fill="none"/>
+<g fill="#7cb342" stroke="#3a2410" stroke-width="2"><circle cx="40" cy="60" r="14"/><circle cx="66" cy="44" r="12"/><circle cx="54" cy="84" r="11"/></g>
+<g fill="#fff" stroke="#3a2410" stroke-width="1.5"><circle cx="70" cy="150" r="6"/><circle cx="86" cy="160" r="6"/><circle cx="60" cy="168" r="6"/></g>
+<g fill="#ffd23f"><circle cx="70" cy="150" r="2"/><circle cx="86" cy="160" r="2"/><circle cx="60" cy="168" r="2"/></g>
+<path d="M30 250Q90 230 80 190Q70 150 120 130Q170 110 150 70Q150 96 126 96" stroke="#e5421f" stroke-width="4" stroke-dasharray="9 7" fill="none" stroke-linecap="round"/>
+<g transform="translate(18 236)" stroke="#3a2410" stroke-width="2"><rect width="30" height="18" rx="5" fill="#8a9a5b"/><circle cx="8" cy="19" r="4" fill="#333"/><circle cx="23" cy="19" r="4" fill="#333"/></g>
+<path d="M112 90l12 12M124 90l-12 12" stroke="#e5421f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(102 44)" stroke="#3a2410" stroke-width="2"><rect x="0" y="14" width="30" height="22" fill="#f6c34a"/><path d="M-4 16L15 0L34 16Z" fill="#c0503a"/><rect x="11" y="24" width="8" height="12" fill="#8a5a2b"/></g>
+<g transform="translate(236 230)" font-family="Rubik" font-weight="800" font-size="14" fill="#3a2410" text-anchor="middle"><circle r="20" fill="#fff6dc" stroke="#3a2410" stroke-width="2"/><path d="M0-16L5 0L0 16L-5 0Z" fill="#e5421f"/><text y="-24">С</text></g>
+<text x="20" y="28" font-family="Rubik" font-weight="800" font-size="15" fill="#3a2410">Секретное логово. Д. Ш.</text>`;
+let rot=[90,180,270,90],built=false;
+function buildPuzzle(){
+  if(built)return;built=true;
+  const pz=document.getElementById('puzzle');
+  const vb=['0 0 140 140','140 0 140 140','0 140 140 140','140 140 140 140'];
+  pz.innerHTML=vb.map((v,i)=>`<button aria-label="Кусок карты ${i+1}" data-i="${i}" style="border:0;padding:0;background:#f3dfb1;aspect-ratio:1;display:block;transition:transform .3s;transform:rotate(${rot[i]}deg);outline-offset:-4px;box-shadow:inset 0 0 0 1.5px rgba(58,36,16,.35)"><svg viewBox="${v}" width="100%" height="100%" style="display:block">${MAP}</svg></button>`).join('');
+  pz.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;
+    if(rot.every(r=>r%360===0))return;
+    rot[i]+=90;b.style.transform=`rotate(${rot[i]}deg)`;
+    if(rot.every(r=>r%360===0)){
+      setTimeout(()=>{pz.style.boxShadow='0 0 0 6px #ff8a1f';document.getElementById('mapDone').classList.remove('hide');document.getElementById('toLair').classList.remove('hide')},350);
+    }
+  }));
+}
+
+/* scene 4 */
+let taps=0;const need=5;
+const lair=document.getElementById('barsikLair'),tapN=document.getElementById('tapN'),lairSay=document.getElementById('lairSay');
+const tapLines=['','Мур… (не проснулся)','Ещё немного…','Он улыбается во сне. Подозрительно.','Почти! Лапа дёрнулась.'];
+function scratch(){
+  if(taps>=need)return;
+  taps++;
+  lair.animate([{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}],{duration:250});
+  tapN.textContent=taps+' / '+need+(tapLines[taps]?' · '+tapLines[taps]:'');
+  if(taps===need){
+    lair.querySelector('[data-cat]').innerHTML=barsik(false,false);
+    document.getElementById('zz').style.display='none';
+    lairSay.classList.add('hide');
+    document.getElementById('bargain').classList.remove('hide');
+  }
+}
+lair.addEventListener('click',scratch);
+lair.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scratch()}});
+const hob=[['Спать',1],['Работать',0],['Дремать',1],['Заниматься спортом',0],['Спать на важных документах',1],['Помогать по дому',0]];
+const hw=document.getElementById('hobbies');
+hw.innerHTML=hob.map(([t,a],i)=>`<button class="opt" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+hw.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{const on=o.classList.toggle('sel');o.setAttribute('aria-pressed',on)}));
+document.getElementById('checkH').addEventListener('click',()=>{
+  const sel=[...hw.querySelectorAll('.sel')].map(o=>+o.dataset.i);
+  const res=document.getElementById('hRes');
+  if(sel.length!==3){res.textContent='Барсик: «Три. Я сказал три. Я считал до трёх целых два раза в жизни».';return}
+  if(sel.every(i=>hob[i][1])){
+    hw.querySelectorAll('.sel').forEach(o=>o.classList.add('ok'));
+    res.textContent='Барсик: «Сон, дрёма и важные документы. Ты меня знаешь, Настя. Забирай свою часть Pingui. Остальные у злодея. Он где-то здесь, я чую. Но сначала зайди в дом».';
+    document.getElementById('checkH').classList.add('hide');
+    document.getElementById('toEnd').classList.remove('hide');
+  }else{
+    const w=sel.find(i=>!hob[i][1]);
+    res.textContent='Барсик: «'+hob[w][0]+'? Я? Обидно. Подумай ещё».';
+  }
+});
+
+function daisies(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.getElementById('rain'))return;
+  const box=document.createElement('div');box.id='rain';
+  box.style.cssText='position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5';
+  const petal=Array.from({length:8},(_,k)=>`<ellipse cx="0" cy="-9" rx="4.5" ry="8" fill="#fff" stroke="#3a2410" stroke-width="1.2" transform="rotate(${k*45})"/>`).join('');
+  for(let k=0;k<26;k++){
+    const d=document.createElement('div'),sz=22+Math.random()*22;
+    d.innerHTML=`<svg viewBox="-20 -20 40 40" width="${sz}" height="${sz}">${petal}<circle r="6" fill="#ffd23f" stroke="#3a2410" stroke-width="1.2"/></svg>`;
+    d.style.cssText=`position:absolute;top:-50px;left:${Math.random()*100}%`;
+    box.appendChild(d);
+    d.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+100}px) rotate(${(Math.random()*2-1)*540}deg)`}],{duration:3500+Math.random()*3000,delay:Math.random()*2500,easing:'ease-in',fill:'forwards'});
+  }
+  document.body.appendChild(box);
+  setTimeout(()=>box.remove(),9000);
+}
+/* dacha */
+function dacha(f,sunset){
+  const sky=sunset?'<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ffe58a"/></linearGradient></defs><rect width="360" height="260" fill="url(#sk)"/><circle cx="70" cy="70" r="30" fill="#ff8a1f" opacity=".8"/>':'<rect width="360" height="260" fill="#cfeaf7"/><circle cx="60" cy="44" r="20" fill="#ffd23f"/>';
+  const wall=f.paint?'#f6c34a':'#a89a86',roofC=f.roof?'#c0503a':'#7a6a5a';
+  const roof=`<path d="M100 108L180 48L260 108Z" fill="${roofC}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`+(f.roof?'<path d="M124 92h112M148 74h64" stroke="#9a3c2a" stroke-width="3"/>':'<path d="M190 70l18 4l-6 16l-20-2z" fill="#3a2410"/><path d="M186 66l26 10M184 84l26 2" stroke="#8a6a4a" stroke-width="4"/>');
+  const walls=`<rect x="116" y="106" width="128" height="90" fill="${wall}" stroke="${INK}" stroke-width="3"/>`+(f.paint?'<path d="M116 126h128M116 146h128M116 166h128" stroke="#e0a830" stroke-width="2"/>':'<path d="M124 120l10 14M226 130l8 12M140 170l14-6" stroke="#7d705f" stroke-width="2"/>')+
+    `<rect x="132" y="124" width="32" height="28" fill="${f.paint?'#dff3ff':'#9aa7ad'}" stroke="${INK}" stroke-width="3"/><path d="M148 124v28M132 138h32" stroke="${INK}" stroke-width="2"/>`+(f.paint?'':'<path d="M134 126l12 10l-4 10" stroke="#fff" stroke-width="1.5" fill="none"/>')+
+    `<rect x="190" y="140" width="30" height="56" fill="${f.paint?'#ff8a1f':'#7a5a3a'}" stroke="${INK}" stroke-width="3"/><circle cx="214" cy="170" r="2.5" fill="${INK}"/>`;
+  const tree='<rect x="46" y="130" width="12" height="70" fill="#8a5a2b" stroke="#3a2410" stroke-width="3"/><circle cx="52" cy="116" r="34" fill="#7cb342" stroke="#3a2410" stroke-width="3"/>'+(f.garden?'<circle cx="38" cy="110" r="5" fill="#e5421f"/><circle cx="62" cy="104" r="5" fill="#e5421f"/><circle cx="56" cy="128" r="5" fill="#e5421f"/>':'');
+  const ground='<rect y="196" width="360" height="64" fill="#8cc152"/>';
+  let fence='';
+  for(let k=0;k<15;k++){const x=6+k*24;
+    if(f.fence)fence+=`<path d="M${x} 236V206l6-6l6 6v30z" fill="#fff6dc" stroke="${INK}" stroke-width="2"/>`;
+    else if(k%4!==1)fence+=`<path d="M${x} 236V206l6-6l6 6v30z" fill="#b8a58a" stroke="${INK}" stroke-width="2" transform="rotate(${[-12,8,-6,14,-9,5][k%6]} ${x+6} 236)"/>`;
+  }
+  fence+=f.fence?`<path d="M0 216h360M0 230h360" stroke="${INK}" stroke-width="2"/>`:`<path d="M0 220l120 6M200 218l160 4" stroke="#6b5a45" stroke-width="3"/>`;
+  let bed='<rect x="252" y="168" width="0" height="0"/>';
+  if(f.garden){for(let k=0;k<7;k++){const x=118+k*20,y=186+(k%2)*6;bed+=`<path d="M${x} ${y+10}v14" stroke="#4a8a2a" stroke-width="2"/><g transform="translate(${x} ${y})">${Array.from({length:6},(_,j)=>`<ellipse cy="-5" rx="3" ry="5" fill="#fff" stroke="${INK}" stroke-width="1" transform="rotate(${j*60})"/>`).join('')}<circle r="3" fill="#ffd23f"/></g>`}}
+  else{bed='<path d="M110 200l6-24l6 24l6-30l6 30l6-20l6 20l6-28l6 28l6-22l6 22l6-26l6 26l6-18l6 18l6-24l6 24l6-20l6 20l6-26l6 26" fill="#4f7a2a" stroke="#3a2410" stroke-width="2"/>'}
+  const w=(k,svg)=>`<g class="fixme" data-k="${k}">${svg}</g>`;
+  return sky+ground+tree+w('paint',walls)+w('roof',roof)+w('garden',bed)+w('fence',fence);
+}
+const OLD={fence:0,roof:0,paint:0,garden:0},NEW={fence:1,roof:1,paint:1,garden:1};
+document.getElementById('lairHouse').innerHTML=dacha(NEW,false);
+document.getElementById('finalHouse').innerHTML=dacha(NEW,true);
+/* hide & seek */
+document.getElementById('seekHouse').innerHTML=dacha(NEW,false);
+const spots=[
+  {n:'Яблоня',x:52,y:112,t:'На яблоне только яблоко. И ёжик. Как он туда залез — загадка.'},
+  {n:'Бочка',x:98,y:182,t:'В бочке ведро. В ведре ещё одно ведро. Злодея нет.'},
+  {n:'Плед',x:174,y:206,t:'Под пледом пустой фантик от Pingui. Тёплый. Он был здесь минуту назад!'},
+  {n:'Сарай',x:317,y:170,t:''}
+];
+const sp=document.getElementById('spots');let checked=0;
+sp.innerHTML=spots.map((o,i)=>`<g data-i="${i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${o.n}"><circle cx="${o.x}" cy="${o.y}" r="24" fill="#fff" opacity=".001"/><circle class="q" cx="${o.x}" cy="${o.y-30}" r="11" fill="#fff" stroke="#3a2410" stroke-width="2.5"/><text class="q" x="${o.x}" y="${o.y-25}" text-anchor="middle" font-size="15" font-weight="800" fill="#e5421f" font-family="Rubik">?</text></g>`).join('');
+const seekSay=document.getElementById('seekSay');
+sp.querySelectorAll('g[data-i]').forEach(g=>{
+  const act=()=>{
+    if(g.dataset.done||checked>=4)return;g.dataset.done=1;checked++;
+    g.querySelectorAll('.q').forEach(q=>q.style.display='none');
+    const left=spots.filter((o,i)=>!sp.querySelector(`g[data-i="${i}"]`).dataset.done);
+    if(checked<4){
+      const pool=['На яблоне только яблоко. И ёжик. Как он туда залез — загадка.','В бочке ведро. В ведре ещё одно ведро. Злодея нет.','Под пледом пустой фантик от Pingui. Тёплый. Он был здесь минуту назад!'];
+      seekSay.innerHTML='<b>Барсик</b>'+pool[checked-1]+' *нюх-нюх* Осталось: '+left.map(o=>o.n.toLowerCase()).join(', ')+'.';
+    }else{
+      document.getElementById('foundVil').style.display='';
+      const o=spots[+g.dataset.i];
+      document.getElementById('foundVil').querySelector('[data-cat]').setAttribute('transform',`translate(${Math.min(Math.max(o.x-46,0),268)} ${Math.min(o.y-120,96)}) scale(.62)`);
+      seekSay.innerHTML='<b>Доктор Шлакоблок</b>А-а-а! Как вы меня нашли?! Это всё кот! Это его нюх! <br><br><b>Агент Марта</b>На его мешке нарисована цифра 2. Третья цифра кода!';digit(2);
+      document.getElementById('toArrest').classList.remove('hide');
+    }
+  };
+  g.addEventListener('click',act);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+});
+
+/* verdict */
+document.querySelectorAll('#verdict .opt').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#verdict .opt').forEach(x=>{x.disabled=true;x.classList.toggle('ok',x===b)});
+  document.getElementById('vSay').innerHTML='<b>Агент Марта</b>Приговор: '+b.dataset.v.charAt(0).toLowerCase()+b.dataset.v.slice(1)+' Справедливо. Миссия выполнена, Pingui спасены, дача улыбается. А вон то облако подозрительно похоже на кита.';
+  document.getElementById('afterV').classList.remove('hide');document.getElementById('afterV2').classList.remove('hide');
+  daisies();
+}));
+
+document.getElementById('again').addEventListener('click',()=>location.reload());
+
+const h=window.claude?.hot;
+if(h){h.snapshot(()=>({step:Math.min(step,1)}));}
+show(0);
+}
+</script>
+</body>
+</html>
